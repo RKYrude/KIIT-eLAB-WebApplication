@@ -1,0 +1,68 @@
+.greetCont {
+    // background-color: #eaf5ea;
+    border: 2px solid #739d6b;
+    // background: linear-gradient(75deg, #eaf5ea, #a5faa5, #d6f8d6);
+    background: linear-gradient(75deg, #bafaba, #eaf5ea, #f0d5ff);
+    background-size: 300% 300%;
+    border-radius: 10px;
+    padding: 10px 40px;
+    margin-top: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: gradientAnimation 9s ease infinite;
+
+    &__left {
+        h1 {
+            color: #39bb7e;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: rgb(104, 104, 104);
+            font-weight: 900;
+        }
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        section {
+            display: grid;
+            text-align: center;
+
+            h1 {
+                color: #1245e0;
+                font-size: 2.3rem;
+                line-height: 1;
+            }
+
+            svg {
+                justify-self: center;
+                padding-bottom: 3px;
+            }
+
+            p {
+                font-size: 0.8rem;
+                color: rgb(104, 104, 104);
+                font-weight: 900;
+            }
+        }
+    }
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
