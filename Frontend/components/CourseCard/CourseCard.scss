@@ -6,8 +6,9 @@
     border-radius: 10px;
     text-align: center;
     transition: transform 0.1s ease-in-out;
+    width: 230px;
 
-    &:hover {
+    &:not(.disabled):hover {
         transform: scale(1.05);
         background: linear-gradient(135deg, #ffffff, #e4fae4, #eefddd);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -20,6 +21,11 @@
 
         h3 {
             text-align: start;
+        }
+
+        img {
+            height: 50px;
+            aspect-ratio: 1;
         }
     }
 
@@ -63,9 +69,11 @@
         }
     }
 
-    p:nth-child(3) {
+    button {
+        width: 100%;
+        height: 39px;
         margin-top: 20px;
-        padding: 8px 10px;
+        // padding: 8px 10px;
         background-color: black;
         color: white;
         border-radius: 100px;
@@ -77,5 +85,29 @@
             color: black;
         }
 
+        &:disabled {
+            &:hover {
+                background-color: black;
+            }
+        }
     }
+
+    .loader {
+        margin: auto;
+        width: 25px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+            radial-gradient(farthest-side, #fff 94%, #0000) top/8px 8px no-repeat,
+            conic-gradient(#0000 30%, #fff);
+        -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 5px), #000 0);
+        animation: l13 1s infinite linear;
+    }
+
+    @keyframes l13 {
+        100% {
+            transform: rotate(1turn)
+        }
+    }
+
 }

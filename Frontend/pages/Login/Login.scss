@@ -1,0 +1,31 @@
+.loginPage {
+    width: 100dvw;
+    height: 100dvh;
+    background: linear-gradient(45deg, #bafaba, #eaf5ea, #c7ffc7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img{
+        height: 60px;
+    }
+
+    .login-cont{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        // height: 400px;
+        width: max-content;
+        // background-color: red;
+        padding: 20px;
+
+        h2{
+            text-align: center;
+        }
+        
+        a{
+            margin: auto;
+        }
+    }
+}
