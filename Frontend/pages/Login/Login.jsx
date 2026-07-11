@@ -1,6 +1,25 @@
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import "./Login.scss"
 
 export default function Login() {
+    const [searchParams] = useSearchParams();
+
+    useEffect(() => {
+        const error = searchParams.get('error')
+
+        if (error === "no_code") {
+            toast.error("Google login failed.");
+        }
+
+        if (error === "invalid_email") {
+            toast.error("Please login using your KIIT email.");
+        }
+
+    }, []);
+
+
     return (
         <div className="loginPage">
 

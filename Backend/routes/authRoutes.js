@@ -1,11 +1,12 @@
 import express from 'express';
+import { loginOrRegisterUser } from '../services/UserServices.js';
+import { generateToken, verifyToken } from '../services/jwtServices.js';
 
 const router = express.Router();
 const REDIRECT_URI = "http://localhost:3000/auth/google/callback";
 
 
 router.get("/google", (req, res) => {
-    // console.log("CLIENT_ID", CLIENT_ID);
     const url = "https://accounts.google.com/o/oauth2/v2/auth?" +
         new URLSearchParams({
             client_id: process.env.GOOGLE_CLIENT_ID,
@@ -22,7 +23,9 @@ router.get("/google", (req, res) => {
 router.get("/google/callback", async (req, res) => {
 
     if (!req.query.code) {
-        return res.send("❌ No code received from Google");
+        return res.redirect(
+            process.env.FRONTEND_URI + "/login?error=no_code"
+        );
     }
 
     try {
@@ -60,10 +63,34 @@ router.get("/google/callback", async (req, res) => {
             }
         );
 
+        //user details
         const userData = await userRes.json();
+        const email = userData.email;
 
-        // 🧪 TEMP: Show user data
-        res.json(userData);
+        // Allow only KIIT accounts
+        if (!email.endsWith("@kiit.ac.in")) {
+            return res.redirect(
+                process.env.FRONTEND_URI + "/login?error=invalid_email"
+            );
+        }
+
+        // Decide role
+        const localPart = email.split("@")[0];
+        const role = /^\d+$/.test(localPart) ? "student" : "faculty";
+
+        loginOrRegisterUser({ ...userData, role });
+
+        const token = generateToken({ email: userData.email, role })
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+
+        });
+
+        res.redirect(process.env.FRONTEND_URI);
 
     } catch (err) {
         console.error("OAuth Error:", err);
@@ -71,9 +98,26 @@ router.get("/google/callback", async (req, res) => {
     }
 })
 
+router.get("/me", (req, res) => {
+
+    const token = req.cookies.token;
+
+    if (!token) {
+        return res.status(401).json({
+            message: "Not authenticated"
+        });
+    }
+
+    try {
+        const decoded = verifyToken(token);
+        res.json(decoded);
+
+    }catch {
+        res.status(401).json({
+            message: "Invalid token"
+        });
+    }
+
+})
+
 export default router;
-
-
-
-
-// http://localhost:3000/auth/google/callback

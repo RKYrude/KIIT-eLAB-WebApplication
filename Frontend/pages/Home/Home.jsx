@@ -5,6 +5,8 @@ import CourseCard from "../../components/CourseCard/CourseCard"
 import PQoverlay from "../../components/PQoverlay/PQoverlay"
 import { useState } from "react"
 import { useEffect } from "react"
+const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
+
 
 export default function Home() {
 
@@ -12,11 +14,13 @@ export default function Home() {
     const [overlayData, setOverlayData] = useState({});
     const [courses, setCourses] = useState([]);
 
+
+
     useEffect(() => {
         async function loadCourses() {
-            const res = await fetch("http://localhost:3000/subjects");
+            const res = await fetch(BACKEND_URI + "/users/me/subjects");
             const data = await res.json();
-            setCourses(data);         
+            setCourses(data);
         }
 
         loadCourses();
@@ -42,8 +46,8 @@ export default function Home() {
                     <h1>Your Subjects</h1>
 
                     <div className="courses">
-                        
-                        {courses.length ? 
+
+                        {courses.length ?
                             courses.map((course, i) => (
                                 <CourseCard
                                     key={i}
@@ -57,8 +61,8 @@ export default function Home() {
                                     setOverlayData={setOverlayData}
                                 />
                             ))
-                        :
-                            <h1>Not enrolled in any courses</h1>                            
+                            :
+                            <h1>Not enrolled in any courses</h1>
                         }
                     </div>
 
