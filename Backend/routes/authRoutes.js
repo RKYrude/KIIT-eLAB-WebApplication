@@ -78,9 +78,8 @@ router.get("/google/callback", async (req, res) => {
         const localPart = email.split("@")[0];
         const role = /^\d+$/.test(localPart) ? "student" : "faculty";
 
-        loginOrRegisterUser({ ...userData, role });
-
-        const token = generateToken({ email: userData.email, role })
+        const userDataDB = await loginOrRegisterUser({ ...userData, role });
+        const token = generateToken({ id: userDataDB.id, email: userDataDB.email, role: userDataDB.role })
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -90,7 +89,15 @@ router.get("/google/callback", async (req, res) => {
 
         });
 
-        res.redirect(process.env.FRONTEND_URI);
+        if (userDataDB.role === "admin") {
+            return res.redirect(process.env.FRONTEND_URI + "/admin");
+        } else if (userDataDB.role === "faculty") {
+            return res.redirect(process.env.FRONTEND_URI);
+        } else if (userDataDB.role === "student") {
+            return res.redirect(process.env.FRONTEND_URI);
+        }
+
+        return res.redirect(process.env.FRONTEND_URI + "/login");
 
     } catch (err) {
         console.error("OAuth Error:", err);
@@ -98,6 +105,7 @@ router.get("/google/callback", async (req, res) => {
     }
 })
 
+// Autheticator for Frontend
 router.get("/me", (req, res) => {
 
     const token = req.cookies.token;
@@ -112,12 +120,11 @@ router.get("/me", (req, res) => {
         const decoded = verifyToken(token);
         res.json(decoded);
 
-    }catch {
+    } catch {
         res.status(401).json({
             message: "Invalid token"
         });
     }
-
-})
+});
 
 export default router;

@@ -1,15 +1,22 @@
 import pool from "../database.js";
 
-async function loginOrRegisterUser(userData) {
+async function loginOrRegisterUser(userData) { //used in authRoutes.js
 
     const email = userData.email;
-    const result = await pool.query("select * from users where email = $1", [email]);
+    let result = await pool.query("select * from users where email = $1", [email]);
 
     if (result.rowCount == 0) {        
-        await pool.query("insert into users (email, name, role) values($1, $2, $3)", [email, userData.name, userData.role]);
-    
+        result = await pool.query("insert into users (email, name, role) values($1, $2, $3) returning id", [email, userData.name, userData.role]);
+        
     }else{
-        console.log("use exists. show enrolled subjects");
+        console.log("user exists. show enrolled subjects");
+    }
+    
+    // return result.rows[0].id;
+    return {
+        id: result.rows[0].id,
+        email: result.rows[0].email,
+        role: result.rows[0].role
     }
 }
 

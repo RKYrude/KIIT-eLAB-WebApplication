@@ -1,0 +1,22 @@
+.QuickActions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 45px 10px 15px;
+    border-radius: 10px;
+    min-width: 160px;
+    flex: 1;
+
+
+    h5{
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    p{
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-secondary);
+    }
+}

@@ -1,0 +1,40 @@
+[data-theme="dark"] {
+    // :root {
+    /* Backgrounds */
+    --bg-color: #040a12;
+    --surface-color: #09101c;
+    --bg-secondary: #0e1720;
+
+    /* Text */
+    --text-color: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-placeholder: #9a9a9a;
+
+    /* Brand */
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-green: #1FC166;
+
+    /* Borders */
+    --border-color: #515151;
+
+    /* Status */
+    --success-color: #22c55e;
+    --warning-color: #fbbf24;
+    --danger-color: #ef4444;
+
+    /* greet gradient */
+    --greet1: #0f2a22;
+    --greet2: #131d2b;
+    --greet3: #241735;
+
+    // hover
+    // --hover-color: #121c2b;
+    --hover-color: #2f664f86;
+
+    /* Skeleton color */
+    --skeleton-start: #0c0f1a;
+    --skeleton-middle: #1b2638;
+
+    --drop-down: #05402c;
+}

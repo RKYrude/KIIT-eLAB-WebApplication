@@ -1,4 +1,4 @@
-import jwt, { decode } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 function authenticate(req, res, next){
     const token = req.cookies.token;
@@ -9,7 +9,7 @@ function authenticate(req, res, next){
 
     try{
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = decode;
+        req.user = decoded;
 
         next();
     }catch{

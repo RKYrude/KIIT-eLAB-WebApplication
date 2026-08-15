@@ -1,11 +1,13 @@
 import "./Greet.scss"
 
-export default function Greet() {
+export default function Greet({user, tagline, badge, rank}) {
     return (
         <div className="greetCont">
             <div className="greetCont__left">
-                <h1>Hello, KIITian!</h1>
-                <p>Ready to crack some problems today?</p>
+                {/* <h1>Hello, KIITian!</h1>
+                <p>Ready to crack some problems today?</p> */}
+                <h1>Hello, {user}!</h1>
+                <p>{tagline}</p>
             </div>
 
             <div className="greetCont__right">

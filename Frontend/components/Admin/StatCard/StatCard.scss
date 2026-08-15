@@ -1,0 +1,56 @@
+// .StatCard {
+//     background-color: var(--bg-secondary);
+
+
+.StatCard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(139, 232, 181, 0.101), 0 4px 12px rgba(0, 0, 0, 0.12);
+    flex: 1;
+    padding-left: 10px;
+
+
+    .div1 {
+        grid-row: span 3 / span 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg {
+            padding: 10px;
+            border-radius: 10px;
+        }
+    }
+
+    .div2 {
+        display: flex;
+        align-items: end;
+        grid-column: span 2 / span 2;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .div3 {
+        grid-column: span 2 / span 2;
+        grid-column-start: 2;
+        grid-row-start: 2;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .div4 {
+        display: flex;
+        align-items: start;
+        grid-column: span 2 / span 2;
+        grid-column-start: 2;
+        grid-row-start: 3;
+        color: #27b568;
+        font-size: 12px;
+    }
+}

@@ -1,11 +1,11 @@
 .greetCont {
-    // background-color: #eaf5ea;
     border: 2px solid #739d6b;
     // background: linear-gradient(75deg, #eaf5ea, #a5faa5, #d6f8d6);
-    background: linear-gradient(75deg, #bafaba, #eaf5ea, #f0d5ff);
+    // background: linear-gradient(75deg, #bafaba, #eaf5ea, #f0d5ff);
+    background: linear-gradient(75deg, var(--greet1), var(--greet2), var(--greet3));
     background-size: 300% 300%;
     border-radius: 10px;
-    padding: 10px 40px;
+    padding: 20px 40px;
     margin-top: 70px;
     display: flex;
     justify-content: space-between;
@@ -14,12 +14,12 @@
 
     &__left {
         h1 {
-            color: #39bb7e;
+            color: var(--primary-green);
         }
 
         p {
             font-size: 0.9rem;
-            color: rgb(104, 104, 104);
+            color: var(--text-secondary);
             font-weight: 900;
         }
     }
