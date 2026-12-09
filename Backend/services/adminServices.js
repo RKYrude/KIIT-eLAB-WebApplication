@@ -80,62 +80,87 @@ async function getSections(subjectId) {
 
 async function createSections(data) {
 
-    const {
-        subjectId,
-        sectionId,
-        questionLvl,
-        questionTitle,
-        questionDesc,
-        questionConstraint,
-        inputFormat,
-        outputFormat,
-        timeLimit,
-        memoryLimit,
-        createdBy
-    } = data
-
     const newFormData = [
-        data.sectionId,
-        data.questionLvl,
-
-        data.questionTitle.replace(
-            /(^|[.]\s*)([a-z])/g,
-            (_, prefix, letter) => prefix + letter.toUpperCase()
-        ),
-
-        data.questionDesc.replace(
-            /(^|[.]\s*)([a-z])/g,
-            (_, prefix, letter) => prefix + letter.toUpperCase()
-        ),
-
-        data.questionConstraint,
-
-        data.inputFormat.replace(
-            /(^|[.]\s*)([a-z])/g,
-            (_, prefix, letter) => prefix + letter.toUpperCase()
-        ),
-
-        data.outputFormat.replace(
-            /(^|[.]\s*)([a-z])/g,
-            (_, prefix, letter) => prefix + letter.toUpperCase()
-        ),
-
-        data.timeLimit,
-        data.memoryLimit,
+        data.subjectId,
+        data.sectionName,
         data.createdBy
     ];
 
-    console.log(newFormData);
+    // console.log(data); return;
 
     try {
         const result = await pool.query(`
-            INSERT INTO questions (section_id, level, title, description, constraints_text, input_format, output_format, time_limit_ms, memory_limit_kb, created_by)
-            VALUES($1, $2, $3, $4, $5, $6, $7, COALESCE($8, 2000), COALESCE($9, 262144), $10)   
+            INSERT INTO sections (subject_id, name, created_by)
+            VALUES ($1, $2, $3)
         `, newFormData);
-
     } catch (err) {
         throw err;
     }
 }
 
-export { getAdminDashboard, getSubjects, createSubjects, getSections, createSections };
+async function createQuestions(data) {
+
+    const newFormData = [
+        data.sectionId,
+        data.questionLvl,
+        data.questionTitle.replace(/(^|[.]\s*)([a-z])/g, (_, prefix, letter) => prefix + letter.toUpperCase()),
+        data.questionDesc.replace(/(^|[.]\s*)([a-z])/g, (_, prefix, letter) => prefix + letter.toUpperCase()),
+        data.questionConstraint,
+        data.inputFormat.replace(/(^|[.]\s*)([a-z])/g, (_, prefix, letter) => prefix + letter.toUpperCase()),
+        data.outputFormat.replace(/(^|[.]\s*)([a-z])/g, (_, prefix, letter) => prefix + letter.toUpperCase()),
+        data.timeLimit,
+        data.memoryLimit,
+        data.createdBy
+    ];
+    const testCases = data.testCases;
+
+    const client = await pool.connect();
+
+    try {
+
+        await client.query("BEGIN");
+
+        const result = await client.query(`
+            INSERT INTO questions (section_id, level, title, description, constraints_text, input_format, output_format, time_limit_ms, memory_limit_kb, created_by)
+            VALUES( $1, $2, $3, $4, $5, $6, $7, COALESCE($8, 2000), COALESCE($9, 262144), $10) returning id 
+        `, newFormData);
+        
+        if (testCases.length > 0) {
+
+            const questionId = result.rows[0].id;
+            const values = [];
+            const placeholder = [];
+
+            testCases.forEach((testCase, index) => {
+                const offset = index * 4;
+
+                placeholder.push(`
+                    ( $${offset + 1}, $${offset + 2}, $${offset + 3}, $${offset + 4})    
+                `);
+
+                values.push(
+                    questionId,
+                    testCase.input,
+                    testCase.output,
+                    data.createdBy
+                );
+            });
+
+            await client.query(`
+                INSERT INTO test_cases (question_id, input, output, created_by)
+                VALUES ${placeholder.join(", ")};    
+            `, values)
+        }
+
+        await client.query("COMMIT");
+
+    } catch (err) {
+        await client.query("ROLLBACK");
+        throw err;
+
+    } finally {
+        client.release();
+    }
+}
+
+export { getAdminDashboard, getSubjects, createSubjects, getSections, createSections, createQuestions };

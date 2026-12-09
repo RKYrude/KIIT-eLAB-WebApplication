@@ -52,6 +52,14 @@
 
     }
 
+    button{
+        background: var(--primary-green);
+        border: none;
+        border-radius: 5px;
+        font-size: 20px;
+        font-weight: 900;
+    }
+
     .loading-cont {
         background-color: #01964246;
         border: 1px solid var(--border-color);

@@ -11,8 +11,8 @@ export default function SubjectForm({ formId, setSubmitting /*this is from admin
     const [imageError, setImageError] = useState(false);
 
     const [formData, setFormData] = useState({
-        subjectName: null,
-        subjectLogo: null,
+        subjectName: '',
+        subjectLogo: '',
     });
 
     function handleChange(e) {
@@ -34,7 +34,8 @@ export default function SubjectForm({ formId, setSubmitting /*this is from admin
         if (imageError || hasInvalidField){
             toast.error("invalid or empty input.")
             return;
-        } 
+        } null
+null
 
 
         const toastId = toast.loading("Creating new subject!");

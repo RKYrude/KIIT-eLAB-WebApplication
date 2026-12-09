@@ -9,8 +9,8 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
     const [subOptions, setSubOptions] = useState([]);
     const [loadingSub, setLoadingSub] = useState(true);
     const [formData, setFormData] = useState({
-        subjectId: null,
-        sectionName: null,
+        subjectId: '',
+        sectionName: '',
     });
 
     function handleChange(e) {
@@ -41,7 +41,8 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
         const toastId = toast.loading("Creating new section!");
         setSubmitting(true);
 
-        console.log(formData);
+        // console.log(formData); return;
+
         try {
 
             const res = await fetch(BACKEND_URI + "/admin/sections", {
@@ -95,7 +96,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
         <form id={formId} onSubmit={handleSubmit}>
             <FormField
                 type={"select"}
-                name={"subjectName"}
+                name={"subjectId"}
                 label={"Subject Name"}
                 mandatory={true}
                 placeholder={"Select a subject"}

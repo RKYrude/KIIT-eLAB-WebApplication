@@ -1,6 +1,6 @@
 import express from "express"
 const router = express.Router();
-import { getAdminDashboard, createSubjects, getSubjects, createSections, getSections } from "../services/adminServices.js";
+import { getAdminDashboard, createSubjects, getSubjects, createSections, getSections, createQuestions } from "../services/adminServices.js";
 
 router.get("/stats", async (req, res) => {
     try {
@@ -91,7 +91,7 @@ router.post("/sections", async (req, res) => {
     const createdBy = req.user.id;
 
     try {
-        await createSections({ ...data, createdBy });
+        await createSections({ ...data, createdBy }); 
         
         res.status(201).json({
             success: true,
@@ -114,19 +114,19 @@ router.post("/questions", async (req, res) => {
     const createdBy = req.user.id;
 
     try {
-        await createSections({ ...data, createdBy });
+        await createQuestions({ ...data, createdBy });
         console.log({ ...data, createdBy });
         
         res.status(201).json({
             success: true,
-            message: "Section created"
+            message: "Question created"
         });
     } catch (err) {
         console.error(err);
 
         res.status(500).json({
             success: false,
-            message: "Failed to create section"
+            message: "Failed to create question"
         });
     }
 

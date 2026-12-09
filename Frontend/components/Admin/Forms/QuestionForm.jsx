@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import FormField from "../FormField/FormField";
+import TestCaseField from "../TestCaseField/TestCaseField";
 import toast from "react-hot-toast";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
@@ -8,11 +9,11 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
 
     const [subOptions, setSubOptions] = useState([]);
     const [secOptions, setSecOptions] = useState([]);
-    const [questionLevelOptions, setQuestionLevelOptions] = useState([
+    const questionLevelOptions = [
         { id: "Beginner", name: "Beginner" },
         { id: "Intermediate", name: "Intermediate" },
         { id: "Advanced", name: "Advanced" },
-    ]);
+    ];
     const [loadingSub, setLoadingSub] = useState(true);
     const [loadingSec, setLoadingSec] = useState(true);
     const [formData, setFormData] = useState({
@@ -26,8 +27,10 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
         inputFormat: "",
         outputFormat: "",
 
-        timeLimit: "",   //Default value is set in database
-        memoryLimit: "",  // Default value is set in database
+        testCases: [{ input: "", output: "" }], //array of cases object
+
+        timeLimit: "2000",   //Default value is set in database
+        memoryLimit: "262144",  // Default value is set in database
     });
 
     function handleChange(e) {
@@ -37,11 +40,13 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             ...prev,
             [name]: value
         }));
+
     }
 
     async function handleSubmit(e) {
         e.preventDefault();
 
+        console.log(formData);
 
         const payload = {
             ...formData,
@@ -55,7 +60,14 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             typeof formData.questionConstraint === "string" &&
             formData.questionConstraint.trim() !== "" &&
             constraintRegex.test(formData.questionConstraint)
-            ;
+        ;
+
+        const hasInvalidTestCase = formData.testCases.some(testCase => {
+            return (
+                testCase.input.trim() === '' ||
+                testCase.output.trim() === ''
+            )
+        })
 
         const requiredFields = [
             "subjectId",
@@ -82,6 +94,11 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
 
         if (!isValidConstraint) {
             toast.error("Invalid constraint.");
+            return;
+        }
+
+        if (hasInvalidTestCase){
+            toast.error("Empty Test Case.");
             return;
         }
 
@@ -154,7 +171,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
 
         setTimeout(() => { //!
             setLoadingSub(false);
-        }, 2000);
+        }, 1000);
 
     }, []);
 
@@ -165,7 +182,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
 
         setTimeout(() => { //!
             setLoadingSec(false);
-        }, 2000);
+        }, 1000);
 
     }, [formData.subjectId]);
 
@@ -258,6 +275,14 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
                 placeholder={"e.g. Print the factorial of n."}
                 value={formData.outputFormat}
                 description={"Enter a output format for the question"}
+                mandatory={true}
+                handleChange={handleChange}
+            />
+            <TestCaseField
+                name={"testCases"}
+                label={"Test Case"}
+                placeholders={["Input (stdin)", "Expected Output"]}
+                values={formData.testCases}
                 mandatory={true}
                 handleChange={handleChange}
             />

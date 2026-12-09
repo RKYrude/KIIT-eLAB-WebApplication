@@ -1,0 +1,25 @@
+.listInput {
+
+
+    .listRow {
+
+        display: flex;
+        // gap: 10px;
+        
+        &:not(:last-child) {
+            padding-bottom: 5px;
+        }
+        
+        button {
+            background-color: transparent;
+            border: none;
+        }
+    }
+    
+    input {
+        width: 50%;
+        &:not(:last-child){
+            margin-right: 5px;
+        }
+    }
+}

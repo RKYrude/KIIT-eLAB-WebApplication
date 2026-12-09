@@ -2,7 +2,7 @@ import "./FormField.scss"
 import { useEffect, useState } from "react";
 import { useRef } from "react";
 
-export default function FormField({ label, description, name, type, placeholder, value, mandatory = false, rows, cols, listData, handleChange, options, loading, loadingTxt = "Loading", disabled = false, droptTitle }) {
+export default function FormField({ label, description, name, type, placeholder, listPlaceholder, value, mandatory = false, rows, cols, listData, handleChange, options, loading, loadingTxt = "Loading", disabled = false, droptTitle }) {
 
     if (type === "textarea") {
 
@@ -29,20 +29,6 @@ export default function FormField({ label, description, name, type, placeholder,
         );
     }
 
-    if (type === "list") {
-        return (
-            <div className="formField">
-                <label>
-                    {label}
-                    {mandatory ? <span>*</span> : ""}
-                </label>
-
-                {listData.length}
-
-            </div>
-        )
-    }
-
     if (type === "select") {
 
         const [selected, setSelected] = useState(null);
@@ -63,17 +49,6 @@ export default function FormField({ label, description, name, type, placeholder,
                 }
             });
         }
-
-        useEffect(() => {
-            setSelected(null);
-
-            handleChange({
-                target: {
-                    name: name,
-                    value: null,
-                }
-            });
-        }, [options]);
 
         return (
             <div className="formField">
@@ -149,7 +124,7 @@ export default function FormField({ label, description, name, type, placeholder,
                 placeholder={placeholder}
                 value={value}
                 onChange={handleChange}
-            // required={mandatory}
+                // required={mandatory}
             />
             <p>{description}</p>
 
