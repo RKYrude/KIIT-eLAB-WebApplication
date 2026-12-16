@@ -124,7 +124,7 @@ export default function FormField({ label, description, name, type, placeholder,
                 placeholder={placeholder}
                 value={value}
                 onChange={handleChange}
-                // required={mandatory}
+                required={mandatory}
             />
             <p>{description}</p>
 

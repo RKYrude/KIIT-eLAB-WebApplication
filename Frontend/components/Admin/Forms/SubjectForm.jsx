@@ -31,13 +31,11 @@ export default function SubjectForm({ formId, setSubmitting /*this is from admin
             value => value === null || (typeof value === "string" && value.trim() === "")
         );
 
-        if (imageError || hasInvalidField){
+        if (imageError || hasInvalidField) {
             toast.error("invalid or empty input.")
             return;
-        } null
-null
-
-
+        } 
+        
         const toastId = toast.loading("Creating new subject!");
         setSubmitting(true);
 

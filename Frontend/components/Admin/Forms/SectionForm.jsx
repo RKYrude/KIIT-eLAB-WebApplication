@@ -16,10 +16,6 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
     function handleChange(e) {
         const { name, value } = e.target;
 
-        console.log(name);
-        console.log(value);
-
-
         setFormData(prev => ({
             ...prev,
             [name]: value
@@ -41,8 +37,6 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
         const toastId = toast.loading("Creating new section!");
         setSubmitting(true);
 
-        // console.log(formData); return;
-
         try {
 
             const res = await fetch(BACKEND_URI + "/admin/sections", {
@@ -57,10 +51,13 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             if (!res.ok) throw new Error(data.message);
 
             toast.success(data.message, { id: toastId });
+
             onSuccess();
+
         } catch (err) {
             toast.error(err.message, { id: toastId });
             console.error(err);
+
         } finally {
             setSubmitting(false);
         }
@@ -86,14 +83,13 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
     useEffect(() => {
         getSubjectOptions();
 
-        setTimeout(() => { //!
-            setLoadingSub(false);
-        }, 2000);
+        setLoadingSub(false);
 
     }, []);
 
     return (
         <form id={formId} onSubmit={handleSubmit}>
+
             <FormField
                 type={"select"}
                 name={"subjectId"}
@@ -118,6 +114,8 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
                 type={"text"}
                 handleChange={handleChange}
             />
+
+
         </form>
     )
 }

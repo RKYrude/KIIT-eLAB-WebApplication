@@ -52,7 +52,7 @@
 
     }
 
-    button{
+    button {
         background: var(--primary-green);
         border: none;
         border-radius: 5px;
@@ -101,6 +101,7 @@
 
 
     .sel-opt-wrapper {
+        position: relative;
 
         .sel-wrapper {
             position: relative;
@@ -155,10 +156,8 @@
 
         .dropDown {
             display: none;
-            width: 91.5%;
-            // background-color: #05402c;
+            width: 100%;
             background-color: var(--drop-down);
-
             margin-top: 3px;
             border: 1px solid var(--primary-green);
             border-radius: 7px;

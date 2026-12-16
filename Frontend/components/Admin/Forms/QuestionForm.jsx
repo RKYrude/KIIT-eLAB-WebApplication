@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
-export default function SectionForm({ formId, setSubmitting /*this is from admin modal clone */, onSuccess }) {
+export default function QuestionForm({ formId, setSubmitting /*this is from admin modal clone */, onSuccess }) {
 
     const [subOptions, setSubOptions] = useState([]);
     const [secOptions, setSecOptions] = useState([]);
@@ -46,8 +46,6 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
     async function handleSubmit(e) {
         e.preventDefault();
 
-        console.log(formData);
-
         const payload = {
             ...formData,
             timeLimit: formData.timeLimit === "" ? null : formData.timeLimit,
@@ -60,7 +58,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             typeof formData.questionConstraint === "string" &&
             formData.questionConstraint.trim() !== "" &&
             constraintRegex.test(formData.questionConstraint)
-        ;
+            ;
 
         const hasInvalidTestCase = formData.testCases.some(testCase => {
             return (
@@ -97,7 +95,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             return;
         }
 
-        if (hasInvalidTestCase){
+        if (hasInvalidTestCase) {
             toast.error("Empty Test Case.");
             return;
         }
@@ -121,10 +119,13 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
             if (!res.ok) throw new Error(data.message);
 
             toast.success(data.message, { id: toastId });
-            // onSuccess();
+            
+            onSuccess();
+
         } catch (err) {
             toast.error(err.message, { id: toastId });
             console.error(err);
+        
         } finally {
             setSubmitting(false);
         }
@@ -169,9 +170,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
     useEffect(() => {
         getSubjectOptions();
 
-        setTimeout(() => { //!
-            setLoadingSub(false);
-        }, 1000);
+        setLoadingSub(false);
 
     }, []);
 
@@ -180,9 +179,7 @@ export default function SectionForm({ formId, setSubmitting /*this is from admin
 
         getSectionOptions(formData.subjectId);
 
-        setTimeout(() => { //!
-            setLoadingSec(false);
-        }, 1000);
+        setLoadingSec(false);
 
     }, [formData.subjectId]);
 

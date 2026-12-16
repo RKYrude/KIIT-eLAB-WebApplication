@@ -9,6 +9,8 @@ import AdminModal from "../../../components/Admin/AdminModal/AdminModal";
 import SubjectForm from "../../../components/Admin/Forms/SubjectForm";
 import SectionForm from "../../../components/Admin/Forms/SectionForm";
 import QuestionForm from "../../../components/Admin/Forms/QuestionForm";
+import TestCaseForm from "../../../components/Admin/Forms/TestCaseForm";
+import FullPackageForm from "../../../components/Admin/Forms/FullPackageForm";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
@@ -121,6 +123,7 @@ export default function Dashboard() {
                 <section className="quickActions-cont">
                     <h4>Quick Actions</h4>
                     <div className="butt-cont">
+
                         <QuickAction
                             title="Add Subject"
                             subtitle="Create new subject"
@@ -152,15 +155,24 @@ export default function Dashboard() {
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#eb9803" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"><path d="M 12 22 A 10 10 0 1 1 22 12" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /><path d="M17.5 20h5" /><path d="M20 17.5v5" /></svg>
                         </QuickAction>
 
-                        <QuickAction
+                        {/* <QuickAction
                             title="Add Test Case"
                             subtitle="Create new test case"
                             bgColor={"rgba(138, 70, 211, 0.136)"}
                             shColor={"rgba(138, 70, 211, 0.25)"}
+                            openModal={() => setModalType("testCase")}
                         >
-                            {/* <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a4fd3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-square-plus-icon lucide-square-plus"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 12h8" /><path d="M12 8v8" /></svg> */}
-
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a4fd3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flask-conical-icon lucide-flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M8.453 12h7" /><path d="M8.5 2h7" /><path d="M12 14.5v5" /><path d="M9.5 17h5" /></svg>
+                        </QuickAction> */}
+
+                        <QuickAction
+                            title="Create Package"
+                            subtitle="Create subject, sections, questions"
+                            bgColor={"rgba(44, 180, 101, 0.136)"}
+                            shColor={"rgba(44, 180, 101, 0.25)"}
+                            openModal={() => setModalType("fullPackage")}
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>
                         </QuickAction>
 
                         <QuickAction
@@ -192,7 +204,7 @@ export default function Dashboard() {
                 </section>
 
 
-                {modalType == "subject" ?
+                {modalType === "subject" ?
                     <AdminModal
                         logoBg="rgba(44, 180, 101, 0.136)"
                         logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-book-open-icon lucide-book-open"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>}
@@ -212,7 +224,7 @@ export default function Dashboard() {
                     </AdminModal> : null
                 }
 
-                {modalType == "section" ?
+                {modalType === "section" ?
                     <AdminModal
                         logoBg="rgba(48, 104, 197, 0.136)"
                         logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3068c5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-folder-icon lucide-folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>}
@@ -232,7 +244,7 @@ export default function Dashboard() {
                     </AdminModal> : null
                 }
 
-                {modalType == "question" ?
+                {modalType === "question" ?
                     <AdminModal
                         logoBg="rgba(235, 152, 3, 0.136)"
                         logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#eb9803" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-question-mark-icon lucide-circle-question-mark"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>}
@@ -244,6 +256,46 @@ export default function Dashboard() {
                     >
                         <QuestionForm
                             formId={"questionForm"}
+                            onSuccess={() => {
+                                setModalType(null);
+                                loadStats();
+                            }}
+                        />
+                    </AdminModal> : null
+                }
+
+                {/* {modalType == "testCase" ?
+                    <AdminModal
+                        logoBg="rgba(138, 70, 211, 0.136)"
+                        logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a4fd3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flask-conical-icon lucide-flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M8.453 12h7" /><path d="M8.5 2h7" /></svg>}
+                        title={"Add New Test Cases"}
+                        description={"Enter the details below to create a new test cases"}
+                        submitBtnText={"Save"}
+                        onClose={() => setModalType(null)}
+                        formId={"testCaseForm"}
+                    >
+                        <TestCaseForm
+                            formId={"testCaseForm"}
+                            onSuccess={() => {
+                                setModalType(null);
+                                loadStats();
+                            }}
+                        />
+                    </AdminModal> : null
+                }*/}
+
+                {modalType === "fullPackage" ?
+                    <AdminModal
+                        logoBg="rgba(44, 180, 101, 0.136)"
+                        logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>}
+                        title={"Add Full Subject Package"}
+                        description={"Enter the details below to create new subject, sections, questions"}
+                        submitBtnText={"Save"}
+                        onClose={() => setModalType(null)}
+                        formId={"fullPackageForm"}
+                    >
+                        <FullPackageForm
+                            formId={"fullPackageForm"}
                             onSuccess={() => {
                                 setModalType(null);
                                 loadStats();
