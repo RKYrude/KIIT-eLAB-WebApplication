@@ -9,8 +9,9 @@ import AdminModal from "../../../components/Admin/AdminModal/AdminModal";
 import SubjectForm from "../../../components/Admin/Forms/SubjectForm";
 import SectionForm from "../../../components/Admin/Forms/SectionForm";
 import QuestionForm from "../../../components/Admin/Forms/QuestionForm";
-import TestCaseForm from "../../../components/Admin/Forms/TestCaseForm";
 import FullPackageForm from "../../../components/Admin/Forms/FullPackageForm";
+import { NavLink } from "react-router-dom";
+import Sidebar from "../../../components/Common/Sidebar/Sidebar";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
@@ -48,14 +49,30 @@ export default function Dashboard() {
     return (
         <>
             <Navbar title="KIIT eLAB Admin">
-                <a href="/admin">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon lucide lucide-house-icon lucide-house">
-                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    </svg>
-                    Admin
-                </a>
+
+                <NavLink
+                    to={"/admin"}
+                    className={({ isActive }) => (isActive ? "active-link" : "normal-link")}
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                    Home
+                </NavLink >
+
+                <NavLink to={"/leaderboard"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" style={{ transform: "rotate(90deg)" }} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon lucide lucide-text-align-end-icon lucide-text-align-end"><path d="M21 5H3" /><path d="M21 12H9" /><path d="M21 19H7" /></svg>
+                    Leaderboard
+                </NavLink >
+
+                <NavLink to={"/manage-content"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-folder-cog preview-icon"><path d="M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3" /><path d="m14.305 19.53.923-.382" /><path d="m15.228 16.852-.923-.383" /><path d="m16.852 15.228-.383-.923" /><path d="m16.852 20.772-.383.924" /><path d="m19.148 15.228.383-.923" /><path d="m19.53 21.696-.382-.924" /><path d="m20.772 16.852.924-.383" /><path d="m20.772 19.148.924.383" /><circle cx="18" cy="18" r="3" /></svg>
+                    Manage content
+                </NavLink >
+
+
+
             </Navbar>
+
+            <Sidebar />
 
             <div className="bodyCont">
                 <Greet
@@ -121,8 +138,14 @@ export default function Dashboard() {
                 </section>
 
                 <section className="quickActions-cont">
-                    <h4>Quick Actions</h4>
+                    <div >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffc40a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap preview-icon"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>
+                        <h4>Quick Actions</h4>
+                    </div>
+
                     <div className="butt-cont">
+
+                        <div className="grad-left">l</div>
 
                         <QuickAction
                             title="Add Subject"
@@ -162,17 +185,20 @@ export default function Dashboard() {
                             shColor={"rgba(138, 70, 211, 0.25)"}
                             openModal={() => setModalType("testCase")}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a4fd3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flask-conical-icon lucide-flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M8.453 12h7" /><path d="M8.5 2h7" /><path d="M12 14.5v5" /><path d="M9.5 17h5" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a4fd3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flask-conical-icon lucide-flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M8.453 12h7" /><path d="M8.5 2h7" /><path d="M12 14.5v5" /><path d="M9.5 17h5" /></svg>
                         </QuickAction> */}
 
                         <QuickAction
                             title="Create Package"
                             subtitle="Create subject, sections, questions"
-                            bgColor={"rgba(44, 180, 101, 0.136)"}
-                            shColor={"rgba(44, 180, 101, 0.25)"}
+                            // bgColor={"rgba(44, 180, 101, 0.136)"}
+                            // shColor={"rgba(44, 180, 101, 0.25)"}
+                            bgColor={"rgba(232, 119, 240, 0.136)"}
+                            shColor={"rgba(232, 119, 240, 0.25)"}
                             openModal={() => setModalType("fullPackage")}
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>
+                            {/* <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg> */}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e877f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-package-plus preview-icon"><path d="M12 22V12" /><path d="M16 17h6" /><path d="M19 14v6" /><path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /></svg>
                         </QuickAction>
 
                         <QuickAction
@@ -183,6 +209,8 @@ export default function Dashboard() {
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f16295" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-cloud-upload-icon lucide-cloud-upload"><path d="M12 13v8" /><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="m8 17 4-4 4 4" /></svg>
                         </QuickAction>
+
+                        <div className="grad-right">r</div>
                     </div>
                 </section>
 
@@ -286,8 +314,10 @@ export default function Dashboard() {
 
                 {modalType === "fullPackage" ?
                     <AdminModal
-                        logoBg="rgba(44, 180, 101, 0.136)"
-                        logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>}
+                        // logoBg="rgba(44, 180, 101, 0.136)"
+                        logoBg="rgba(232, 119, 240, 0.136)"
+                        // logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2cb465" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-workflow preview-icon"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>}
+                        logo={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e877f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-package preview-icon"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg>}
                         title={"Add Full Subject Package"}
                         description={"Enter the details below to create new subject, sections, questions"}
                         submitBtnText={"Save"}

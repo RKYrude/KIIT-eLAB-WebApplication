@@ -32,7 +32,7 @@ export default function StatCard({ heading, value, thisMonth, bgColor, shColor, 
                 {loading ? (
                     <Skeleton width="110px" height="16px" />
                 ) : (
-                    thisMonth && `+${thisMonth} this month`
+                    thisMonth>0 && `+${thisMonth} this month`
                 )}
             </div>
         </div>

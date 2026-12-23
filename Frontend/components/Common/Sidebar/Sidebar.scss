@@ -1,0 +1,23 @@
+main {
+    height: 100dvh;
+    width: 50px;
+    background: rgba(8, 86, 42, 0.14);
+    backdrop-filter: blur(25px) saturate(220%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border-left: 1px solid rgba(31, 193, 102, 0.40);
+    border-radius: 12px 0px 0px 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.621);
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    z-index: 3;
+    
+    transition: width 0.3s ease-in-out;
+
+    &:hover{
+        width: 230px;
+    }
+
+
+
+}

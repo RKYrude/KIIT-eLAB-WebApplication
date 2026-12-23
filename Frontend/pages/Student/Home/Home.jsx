@@ -5,6 +5,8 @@ import CourseCard from "../../../components/Student/CourseCard/CourseCard"
 import PQoverlay from "../../../components/Student/PQoverlay/PQoverlay"
 import { useState } from "react"
 import { useEffect } from "react"
+import { NavLink } from "react-router-dom"
+
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 import loadCourses from "../../../services/subjectServices.js"
 
@@ -33,6 +35,7 @@ export default function Home() {
                     </svg>
                     Home
                 </a>
+
                 <a href="/leaderboard">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon lucide lucide-text-align-end-icon lucide-text-align-end">
                         <path d="M21 5H3" /><path d="M21 12H9" /><path d="M21 19H7" />
@@ -50,7 +53,7 @@ export default function Home() {
             }
 
             <div className="bodyCont">
-                <Greet 
+                <Greet
                     user={"KIITian"}
                     tagline={"Ready to crack some problems today?"}
                 />

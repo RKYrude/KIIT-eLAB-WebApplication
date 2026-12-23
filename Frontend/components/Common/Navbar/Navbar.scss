@@ -5,6 +5,7 @@ header {
     display: flex;
     justify-content: space-between;
     padding: 0px 20px;
+    padding-right: 80px;
     position: fixed;
     top: 0px;
     left: 0;
@@ -38,6 +39,15 @@ header {
             display: flex;
             align-items: center;
 
+            .active-link  {
+                // border-bottom: 4px solid limegreen;
+                color: limegreen;
+                svg{
+                    stroke: limegreen;
+
+                }
+            }
+
             a {
                 display: flex;
                 align-items: center;
@@ -51,14 +61,6 @@ header {
                 font-size: 0.88rem;
                 transition: border 0.1s ease-in-out;
                 font-weight: 500;
-
-                //* to rotate the  leaderboard logo
-                &:nth-child(2) {
-                    svg {
-                        transform: rotate(90deg);
-                    }
-                }
-
 
                 &:hover {
                     border-bottom: 4px solid limegreen;

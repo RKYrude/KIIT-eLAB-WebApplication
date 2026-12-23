@@ -8,22 +8,29 @@
 
 .quickActions-cont {
     background-color: var(--bg-secondary);
-    padding: 15px;
+    // padding: 15px;
     border-radius: 10px;
     box-shadow: 0 0 0 1px rgba(139, 232, 181, 0.101), 0 4px 12px rgba(0, 0, 0, 0.12);
 
+    &>div:nth-child(1) {
 
-    h4 {
-        color: var(--text-color);
+        display: flex;
+        gap: 5px;
+        padding: 15px 0px 0px 15px;
+
+        h4 {
+            color: var(--text-color);
+        }
     }
+
 
     .butt-cont {
         margin-top: 15px;
         display: flex;
         gap: 15px;
-        padding: 5px;
-
+        padding: 1px 0px 5px 0px;
         overflow-x: auto;
+        position: relative;
 
         /* Firefox */
         scrollbar-width: thin;
@@ -45,6 +52,31 @@
 
         &::-webkit-scrollbar-thumb:hover {
             background: #6b6b6b;
+        }
+
+        .grad-left{
+            position: absolute;
+            color: red;
+            width: 15px;
+            left: 0px;
+        }
+        .grad-right{
+            position: absolute;
+            color: red;
+            width: 15px;
+            right: 0px;
+            display: block;
+        }
+
+        .QuickActions {
+
+            &:nth-child(2) {
+                margin-left: 15px;
+            }
+
+            &:nth-last-child(2) {
+                margin-right: 15px;
+            }
         }
     }
 }
